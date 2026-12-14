@@ -8,6 +8,12 @@ import net.minecraftforge.fml.loading.LoadingModList;
 public class FirstPersonCompat {
     private static final String LEGACY_MOD_ID = "firstpersonmod";
     private static final String MOD_ID = "firstperson";
+
+    private static final float EXTRA_Y =
+        Float.parseFloat(System.getProperty("ysm.fpm.extraY", "-0.35"));
+    private static final float EXTRA_Z =
+        Float.parseFloat(System.getProperty("ysm.fpm.extraZ", "0"));
+
     private static volatile float HEAD_POS;
     private static boolean INSTALLED;
 
@@ -25,8 +31,8 @@ public class FirstPersonCompat {
     }
 
     private static void registerOffset() {
-        FirstPersonAPI.registerPlayerHandler((PlayerOffsetHandler)(entity, delta, original,
-            current) -> new Vec3(current.x(), 1.5f - HEAD_POS, current.z()));
+        FirstPersonAPI.registerPlayerHandler((PlayerOffsetHandler) (entity, delta, original, current)
+            -> new Vec3(current.x(), 1.5f - HEAD_POS + EXTRA_Y, current.z() + EXTRA_Z));
     }
 
     public static boolean isRenderingPlayer() {
