@@ -41,7 +41,7 @@ group = 'com.elfmcys.ysm'
 archivesBaseName = 'ysm'
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
     withJavadocJar()
 }
 
@@ -56,7 +56,10 @@ def traceEnvironment = ['network', 'storage', 'resource', 'entity', 'animation',
         .collectEntries { ["YSM_TRACE_${it.toUpperCase(Locale.ROOT)}".toString(), '1'] }
 
 legacyForge {
-    version = "1.20.1-47.4.3"
+    enable {
+        forgeVersion = "1.20.1-47.4.3"
+        disableRecompilation = false
+    }
 
     parchment {
         mappingsVersion = '+'
@@ -489,7 +492,6 @@ apply from: 'gradle/catalog-links-verification.gradle'
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 17
     options.compilerArgs += [
             '-Xlint:-removal',
             '-parameters'
